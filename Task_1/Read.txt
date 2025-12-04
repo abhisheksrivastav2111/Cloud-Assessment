@@ -1,0 +1,34 @@
+I designed a VPC with the CIDR block 10.0.0.0/16, which provides a large IP range that can be divided into multiple subnets.
+From this VPC, I created four /24 subnets:
+
+Two public subnets in different Availability Zones (ap-south-1a and ap-south-1b).
+These subnets were associated with a public route table that routes 0.0.0.0/0 traffic to an Internet Gateway (IGW), enabling internet access. Public IP auto-assignment was enabled.
+
+Two private subnets in the same two Availability Zones.
+These subnets were associated with a private route table that routes 0.0.0.0/0 through a NAT Gateway placed in a public subnet. This allows outbound internet access for updates while keeping private EC2 instances unreachable from the internet.
+
+The IGW was attached to the VPC to enable public access, and a NAT Gateway with an Elastic IP was created for secure outbound connectivity from private subnets.
+
+I built the setup manually using the AWS Console, so no Terraform/CloudFormation code was used.
+
+VPC CIDR
+
+10.0.0.0/16
+
+Provides a large pool of IPs
+
+Easy to divide into multiple subnets
+
+Common industry-standard range
+
+Public Subnets
+
+10.0.1.0/24 — Public Subnet 1 (ap-south-1a)
+
+10.0.2.0/24 — Public Subnet 2 (ap-south-1b)
+
+Private Subnets
+
+10.0.3.0/24 — Private Subnet 1 (ap-south-1a)
+
+10.0.4.0/24 — Private Subnet 2 (ap-south-1b)
